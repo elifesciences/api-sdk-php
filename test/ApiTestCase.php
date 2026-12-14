@@ -25,7 +25,6 @@ use eLife\ApiSdk\ApiClient\PodcastClient;
 use eLife\ApiSdk\ApiClient\PressPackagesClient;
 use eLife\ApiSdk\ApiClient\ProfilesClient;
 use eLife\ApiSdk\ApiClient\PromotionalCollectionsClient;
-use eLife\ApiSdk\ApiClient\RecommendationsClient;
 use eLife\ApiSdk\ApiClient\ReviewedPreprintsClient;
 use eLife\ApiSdk\ApiClient\SearchClient;
 use eLife\ApiSdk\ApiClient\SubjectsClient;
@@ -1142,35 +1141,6 @@ abstract class ApiTestCase extends TestCase
                 200,
                 ['Content-Type' => (string) new MediaType(DigestsClient::TYPE_DIGEST, 1)],
                 json_encode($this->createDigestJson($id, false, $complete))
-            )
-        );
-    }
-
-    final protected function mockRecommendationsCall(
-        string $type,
-        $id,
-        int $page = 1,
-        int $perPage = 100,
-        int $total = 100,
-        $descendingOrder = true
-    ) {
-        $recommendations = array_map(function (int $id) {
-            return $this->createArticlePoAJson('article'.$id, true);
-        }, $this->generateIdList($page, $perPage, $total));
-
-        $this->storage->save(
-            new Request(
-                'GET',
-                'http://api.elifesciences.org/recommendations/'.$type.'/'.$id.'?page='.$page.'&per-page='.$perPage.'&order='.($descendingOrder ? 'desc' : 'asc'),
-                ['Accept' => (string) new MediaType(RecommendationsClient::TYPE_RECOMMENDATIONS, 3)]
-            ),
-            new Response(
-                200,
-                ['Content-Type' => (string) new MediaType(RecommendationsClient::TYPE_RECOMMENDATIONS, 3)],
-                json_encode([
-                    'total' => $total,
-                    'items' => $recommendations,
-                ])
             )
         );
     }

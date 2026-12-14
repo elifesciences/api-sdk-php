@@ -22,7 +22,6 @@ use eLife\ApiSdk\ApiClient\PodcastClient;
 use eLife\ApiSdk\ApiClient\PressPackagesClient;
 use eLife\ApiSdk\ApiClient\ProfilesClient;
 use eLife\ApiSdk\ApiClient\PromotionalCollectionsClient;
-use eLife\ApiSdk\ApiClient\RecommendationsClient;
 use eLife\ApiSdk\ApiClient\ReviewedPreprintsClient;
 use eLife\ApiSdk\ApiClient\SearchClient;
 use eLife\ApiSdk\ApiClient\SubjectsClient;
@@ -48,11 +47,9 @@ use eLife\ApiSdk\Client\PodcastEpisodes;
 use eLife\ApiSdk\Client\PressPackages;
 use eLife\ApiSdk\Client\Profiles;
 use eLife\ApiSdk\Client\PromotionalCollections;
-use eLife\ApiSdk\Client\Recommendations;
 use eLife\ApiSdk\Client\ReviewedPreprints;
 use eLife\ApiSdk\Client\Search;
 use eLife\ApiSdk\Client\Subjects;
-use eLife\ApiSdk\Model\ElifeAssessment;
 use eLife\ApiSdk\Serializer\AccessControlNormalizer;
 use eLife\ApiSdk\Serializer\AddressNormalizer;
 use eLife\ApiSdk\Serializer\AnnotationDocumentNormalizer;
@@ -127,7 +124,6 @@ final class ApiSdk
     private $pressPackagesClient;
     private $profilesClient;
     private $promotionalCollectionsClient;
-    private $recommendationsClient;
     private $reviewedPreprintsClient;
     private $searchClient;
     private $subjectsClient;
@@ -152,7 +148,6 @@ final class ApiSdk
     private $profiles;
     private $promotionalCollections;
     private $collections;
-    private $recommendations;
     private $reviewedPreprints;
     private $search;
     private $subjects;
@@ -189,7 +184,6 @@ final class ApiSdk
         $this->pressPackagesClient = new PressPackagesClient($this->httpClient);
         $this->profilesClient = new ProfilesClient($this->httpClient);
         $this->promotionalCollectionsClient = new PromotionalCollectionsClient($this->httpClient);
-        $this->recommendationsClient = new RecommendationsClient($this->httpClient);
         $this->reviewedPreprintsClient = new ReviewedPreprintsClient($this->httpClient);
         $this->searchClient = new SearchClient($this->httpClient);
         $this->subjectsClient = new SubjectsClient($this->httpClient);
@@ -458,15 +452,6 @@ final class ApiSdk
         }
 
         return $this->promotionalCollections;
-    }
-
-    public function recommendations() : Recommendations
-    {
-        if (empty($this->recommendations)) {
-            $this->recommendations = new Recommendations($this->recommendationsClient, $this->serializer);
-        }
-
-        return $this->recommendations;
     }
 
     public function reviewedPreprints(): ReviewedPreprints
